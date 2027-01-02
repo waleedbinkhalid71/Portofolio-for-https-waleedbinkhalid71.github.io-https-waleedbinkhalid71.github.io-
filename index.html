@@ -225,6 +225,21 @@
         opacity: 1;
       }
 
+      .scroll-pet-inner {
+        width: 100%;
+        height: 100%;
+        transform-origin: center bottom;
+      }
+
+      .scroll-pet.is-bobbing .scroll-pet-inner {
+        animation: petBob 1.6s ease-in-out infinite;
+      }
+
+      @keyframes petBob {
+        0%, 100% { transform: translateY(0) scaleY(1); }
+        50% { transform: translateY(-7px) scaleY(1.04); }
+      }
+
       .scroll-pet svg {
         width: 100%;
         height: 100%;
@@ -1150,16 +1165,18 @@
     </footer>
 
     <div class="scroll-pet" id="scroll-pet" aria-hidden="true">
-      <svg viewBox="0 0 64 64" fill="none">
-        <circle cx="32" cy="34" r="20" fill="#12161c" stroke="#38bdf8" stroke-width="3" />
-        <path d="M20 18 L27 25 L18 28 Z" fill="#38bdf8" />
-        <path d="M44 18 L37 25 L46 28 Z" fill="#38bdf8" />
-        <circle cx="26" cy="32" r="3.5" fill="#f3f5f8" />
-        <circle cx="38" cy="32" r="3.5" fill="#f3f5f8" />
-        <circle cx="26.8" cy="32" r="1.6" fill="#0b0d10" />
-        <circle cx="38.8" cy="32" r="1.6" fill="#0b0d10" />
-        <path d="M29 40 L32 45 L35 40 Z" fill="#38bdf8" />
-      </svg>
+      <div class="scroll-pet-inner">
+        <svg viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="34" r="20" fill="#12161c" stroke="#38bdf8" stroke-width="3" />
+          <path d="M20 18 L27 25 L18 28 Z" fill="#38bdf8" />
+          <path d="M44 18 L37 25 L46 28 Z" fill="#38bdf8" />
+          <circle cx="26" cy="32" r="3.5" fill="#f3f5f8" />
+          <circle cx="38" cy="32" r="3.5" fill="#f3f5f8" />
+          <circle cx="26.8" cy="32" r="1.6" fill="#0b0d10" />
+          <circle cx="38.8" cy="32" r="1.6" fill="#0b0d10" />
+          <path d="M29 40 L32 45 L35 40 Z" fill="#38bdf8" />
+        </svg>
+      </div>
     </div>
 
     <script>
@@ -1303,68 +1320,80 @@
           revealTargets.forEach((el) => el.classList.add("is-visible"));
         }
 
-        // Scroll-hopping mascot pet
+        // Section-docked mascot pet with idle up/down bounce
         const pet = document.getElementById("scroll-pet");
-        const anchors = Array.from(
-          document.querySelectorAll(
-            "#hero-avatar-box, #projects .card:first-child, #credentials .cred-card:first-child, #skills .tags, #profiles .link-card:first-child"
-          )
-        );
-        if (!prefersReduced && pet && anchors.length) {
-          let currentTarget = anchors[0];
-          let lastScrollY = window.scrollY;
+        const stops = [
+          document.getElementById("hero-avatar-box"),
+          document.querySelector("#projects .section-title"),
+          document.querySelector("#credentials .section-title"),
+          document.querySelector("#skills .section-title"),
+          document.querySelector("#profiles .section-title"),
+          document.querySelector("#contact .footer-inner")
+        ].filter(Boolean);
+
+        if (!prefersReduced && pet && stops.length) {
+          let currentStop = stops[0];
           let animId = null;
           let currentX = 0;
           let currentY = 0;
+          let currentFlip = 1;
           let initialized = false;
+          let lastHopAt = 0;
+          let scrollDebounce = null;
 
-          function getAnchorPoint(el, dir) {
+          function getStopPoint(el) {
             const r = el.getBoundingClientRect();
             const petSize = pet.getBoundingClientRect().width || 44;
             const x = Math.min(
-              window.innerWidth - petSize - 14,
-              Math.max(14, r.right - petSize * 0.75)
+              window.innerWidth - petSize - 16,
+              Math.max(16, r.right - petSize * 0.65)
             );
             const y = Math.min(
-              window.innerHeight - petSize - 14,
-              Math.max(76, (dir >= 0 ? r.top : r.bottom) - petSize * 0.5)
+              window.innerHeight - petSize - 18,
+              Math.max(82, r.top + r.height * 0.5 - petSize * 0.65)
             );
             return { x, y };
           }
 
-          function hopTo(el, dir) {
-            const dest = getAnchorPoint(el, dir);
-            if (!initialized) {
+          function placeOrHop(el, animate) {
+            const dest = getStopPoint(el);
+            if (!initialized || !animate) {
               currentX = dest.x;
               currentY = dest.y;
-              pet.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
-              pet.classList.add("is-ready");
+              pet.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) scaleX(${currentFlip})`;
+              pet.classList.add("is-ready", "is-bobbing");
               initialized = true;
               return;
             }
 
+            const nowHop = performance.now();
+            if (nowHop - lastHopAt < 260) return;
+            lastHopAt = nowHop;
+
             if (animId) cancelAnimationFrame(animId);
+            pet.classList.remove("is-bobbing");
+
             const startX = currentX;
             const startY = currentY;
             const dx = dest.x - startX;
-            const flip = dx < -6 ? -1 : 1;
-            const duration = 420;
+            currentFlip = dx < -8 ? -1 : 1;
+            const duration = 480;
             const startTime = performance.now();
 
             function frame(now) {
               const t = Math.min(1, (now - startTime) / duration);
               const ease = 1 - Math.pow(1 - t, 3);
-              const arc = Math.sin(t * Math.PI) * 34;
+              const arc = Math.sin(t * Math.PI) * 38;
               currentX = startX + (dest.x - startX) * ease;
               currentY = startY + (dest.y - startY) * ease - arc;
-              const tilt = dir >= 0 ? 8 : -8;
-              pet.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) scaleX(${flip}) rotate(${tilt * (1 - t)}deg)`;
+              pet.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) scaleX(${currentFlip})`;
               if (t < 1) {
                 animId = requestAnimationFrame(frame);
               } else {
                 currentX = dest.x;
                 currentY = dest.y;
-                pet.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) scaleX(${flip})`;
+                pet.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) scaleX(${currentFlip})`;
+                pet.classList.add("is-bobbing");
                 animId = null;
               }
             }
@@ -1372,51 +1401,57 @@
             animId = requestAnimationFrame(frame);
           }
 
-          function pickBestAnchor(dir) {
-            const focusY = window.innerHeight * (dir >= 0 ? 0.35 : 0.65);
-            let best = anchors[0];
-            let bestDist = Infinity;
-            for (const el of anchors) {
+          function findActiveStop() {
+            const vh = window.innerHeight;
+            let best = currentStop;
+            let bestScore = Infinity;
+
+            for (const el of stops) {
               const r = el.getBoundingClientRect();
-              if (r.bottom < 0 || r.top > window.innerHeight) continue;
-              const dist = Math.abs(r.top + r.height / 2 - focusY);
-              if (dist < bestDist) {
-                bestDist = dist;
+              const visibleTop = Math.max(76, r.top);
+              const visibleBottom = Math.min(vh - 20, r.bottom);
+              if (visibleBottom <= visibleTop) continue;
+              const center = (visibleTop + visibleBottom) * 0.5;
+              const score = Math.abs(center - vh * 0.42);
+              if (score < bestScore) {
+                bestScore = score;
                 best = el;
               }
             }
             return best;
           }
 
+          function syncStop(allowHop) {
+            if (!document.body.classList.contains("intro-done")) return;
+            const next = findActiveStop();
+            if (next !== currentStop) {
+              currentStop = next;
+              placeOrHop(currentStop, allowHop);
+            } else if (initialized && !animId) {
+              const dest = getStopPoint(currentStop);
+              currentX = dest.x;
+              currentY = dest.y;
+              pet.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) scaleX(${currentFlip})`;
+            }
+          }
+
           window.addEventListener(
             "scroll",
             () => {
-              if (!document.body.classList.contains("intro-done")) return;
-              const y = window.scrollY;
-              const dir = y >= lastScrollY ? 1 : -1;
-              lastScrollY = y;
-              const next = pickBestAnchor(dir);
-              if (next !== currentTarget) {
-                currentTarget = next;
-                hopTo(currentTarget, dir);
-              } else if (initialized && !animId) {
-                const pt = getAnchorPoint(currentTarget, dir);
-                currentX = pt.x;
-                currentY = pt.y;
-                pet.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
-              }
+              clearTimeout(scrollDebounce);
+              scrollDebounce = setTimeout(() => syncStop(true), 120);
             },
             { passive: true }
           );
 
           window.addEventListener("resize", () => {
-            if (initialized) hopTo(currentTarget, 1);
+            if (initialized) placeOrHop(currentStop, false);
           });
 
           const readyCheck = setInterval(() => {
             if (document.body.classList.contains("intro-done")) {
               clearInterval(readyCheck);
-              hopTo(currentTarget, 1);
+              placeOrHop(currentStop, false);
             }
           }, 150);
         }
@@ -1424,3 +1459,4 @@
     </script>
   </body>
 </html>
+
