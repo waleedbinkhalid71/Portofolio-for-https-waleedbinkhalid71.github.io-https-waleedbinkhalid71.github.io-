@@ -6,9 +6,9 @@
     <meta name="color-scheme" content="dark" />
     <meta
       name="description"
-      content="Waleed Bin Khalid — BSCS student and media team member of the AIOU Computer Science department, C++ & Python developer, voiceover artist, and mobile cinematographer."
+      content="Waleed Bin Khalid — BSCS undergraduate, AIOU Computer Science media team member, C++ & Python developer, documentary voiceover artist, and mobile cinematographer."
     />
-    <title>Waleed Bin Khalid — Portfolio</title>
+    <title>Waleed Bin Khalid — CS, Media &amp; Voiceover Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -58,7 +58,7 @@
         top: 0;
         z-index: 20;
         backdrop-filter: blur(12px);
-        background: rgba(11, 13, 16, 0.78);
+        background: rgba(11, 13, 16, 0.82);
         border-bottom: 1px solid var(--line);
       }
 
@@ -81,6 +81,7 @@
         display: flex;
         gap: 20px;
         flex-wrap: wrap;
+        align-items: center;
       }
 
       .nav-links a {
@@ -94,74 +95,10 @@
         color: var(--text);
       }
 
-      /* Dismissible mobile desktop-mode hint */
-      .desktop-hint {
-        display: none;
-        background: rgba(56, 189, 248, 0.1);
-        border-bottom: 1px solid rgba(56, 189, 248, 0.28);
-        color: var(--text);
-        font-size: 0.84rem;
-      }
-
-      .desktop-hint.is-visible {
-        display: block;
-      }
-
-      .desktop-hint-inner {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        padding: 10px 0;
-      }
-
-      .desktop-hint p {
-        margin: 0;
-        color: var(--muted);
-      }
-
-      .desktop-hint strong {
-        color: var(--text);
-      }
-
-      .desktop-hint-actions {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        flex-shrink: 0;
-      }
-
-      .hint-btn {
-        appearance: none;
-        border: 1px solid var(--line);
-        background: var(--surface);
-        color: var(--text);
-        border-radius: 8px;
-        padding: 6px 10px;
-        font-size: 0.8rem;
-        font-weight: 600;
-        cursor: pointer;
-      }
-
-      .hint-btn:hover {
-        border-color: rgba(56, 189, 248, 0.5);
-      }
-
-      .hint-guide {
-        display: none;
-        padding: 0 0 12px;
-        font-size: 0.82rem;
-        color: var(--muted);
-      }
-
-      .hint-guide.is-open {
-        display: block;
-      }
-
       .hero {
         position: relative;
         overflow: hidden;
-        padding: 76px 0 56px;
+        padding: 76px 0 58px;
         border-bottom: 1px solid var(--line);
       }
 
@@ -195,7 +132,7 @@
         background: linear-gradient(
           to bottom,
           rgba(11, 13, 16, 0.72),
-          rgba(11, 13, 16, 0.92)
+          rgba(11, 13, 16, 0.94)
         );
       }
 
@@ -277,8 +214,24 @@
       .lead {
         max-width: 62ch;
         color: var(--muted);
-        font-size: 1.08rem;
-        margin: 0 0 28px;
+        font-size: 1.06rem;
+        margin: 0 0 22px;
+      }
+
+      .proof-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 0 0 26px;
+      }
+
+      .proof-pill {
+        font-size: 0.82rem;
+        color: var(--text);
+        background: rgba(18, 22, 28, 0.86);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 6px 11px;
       }
 
       .actions {
@@ -319,10 +272,25 @@
         border-bottom: 1px solid var(--line);
       }
 
+      .section-head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+        margin-bottom: 22px;
+      }
+
       .section-title {
-        margin: 0 0 22px;
+        margin: 0;
         font-size: 1.35rem;
         letter-spacing: -0.01em;
+      }
+
+      .section-sub {
+        margin: 0;
+        font-size: 0.9rem;
+        color: var(--muted);
       }
 
       .grid {
@@ -336,12 +304,23 @@
         border: 1px solid var(--line);
         border-radius: 14px;
         padding: 20px;
+        display: flex;
+        flex-direction: column;
         transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
       }
 
       .card:hover {
         background: var(--surface-hover);
         border-color: rgba(56, 189, 248, 0.35);
+      }
+
+      .card-kicker {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--accent);
+        font-weight: 600;
+        margin-bottom: 6px;
       }
 
       .card h3 {
@@ -353,6 +332,7 @@
         margin: 0 0 14px;
         color: var(--muted);
         font-size: 0.94rem;
+        flex: 1;
       }
 
       .tags {
@@ -368,6 +348,52 @@
         border: 1px solid var(--line);
         color: var(--text);
         background: rgba(255, 255, 255, 0.03);
+      }
+
+      .credentials-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 14px;
+      }
+
+      .cred-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 16px 18px;
+      }
+
+      .cred-label {
+        font-size: 0.76rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--accent);
+        font-weight: 600;
+      }
+
+      .cred-value {
+        margin: 4px 0 2px;
+        font-weight: 600;
+        font-size: 1rem;
+      }
+
+      .cred-detail {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.86rem;
+      }
+
+      .group-label {
+        margin: 22px 0 12px;
+        font-size: 0.84rem;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        color: var(--muted);
+        font-weight: 600;
+      }
+
+      .group-label:first-of-type {
+        margin-top: 0;
       }
 
       .links-grid {
@@ -414,7 +440,7 @@
       }
 
       footer {
-        padding: 34px 0 48px;
+        padding: 36px 0 50px;
         color: var(--muted);
         font-size: 0.9rem;
       }
@@ -424,7 +450,7 @@
         flex-wrap: wrap;
         justify-content: space-between;
         align-items: center;
-        gap: 12px;
+        gap: 14px;
       }
 
       .contact-links {
@@ -442,7 +468,6 @@
         color: var(--accent);
       }
 
-      /* Entrance & scroll animations */
       @keyframes heroEnter {
         from {
           opacity: 0;
@@ -522,17 +547,13 @@
           margin-right: auto;
         }
 
+        .proof-row,
         .actions {
           justify-content: center;
         }
 
         .footer-inner {
           justify-content: center;
-        }
-
-        .desktop-hint-inner {
-          flex-direction: column;
-          align-items: flex-start;
         }
       }
     </style>
@@ -542,30 +563,12 @@
       <div class="wrap nav">
         <a class="brand" href="#">WBK</a>
         <nav class="nav-links" aria-label="Primary">
-          <a href="#projects">Projects</a>
-          <a href="#skills">Skills</a>
+          <a href="#projects">Work</a>
+          <a href="#credentials">Credentials</a>
+          <a href="#skills">Stack</a>
           <a href="#profiles">Profiles</a>
           <a href="#contact">Contact</a>
         </nav>
-      </div>
-
-      <div class="desktop-hint" id="desktopHint" role="region" aria-label="Desktop view tip">
-        <div class="wrap desktop-hint-inner">
-          <p><strong>Mobile view:</strong> Best experienced in <strong>Desktop site</strong> mode.</p>
-          <div class="desktop-hint-actions">
-            <button class="hint-btn" id="toggleGuideBtn" type="button" aria-expanded="false">
-              How to switch
-            </button>
-            <button class="hint-btn" id="dismissHintBtn" type="button" aria-label="Dismiss notice">
-              Dismiss
-            </button>
-          </div>
-        </div>
-        <div class="wrap hint-guide" id="hintGuide">
-          Chrome / Android: tap <strong>⋮</strong> → check <strong>Desktop site</strong>.
-          Safari / iPhone: tap <strong>AA</strong> or <strong>⋯</strong> in the address bar →
-          <strong>Request Desktop Website</strong>.
-        </div>
       </div>
     </header>
 
@@ -582,16 +585,22 @@
 
         <div class="wrap hero-grid">
           <div>
-            <span class="eyebrow hero-enter hero-delay-1">BSCS • AIOU CS Media Team</span>
+            <span class="eyebrow hero-enter hero-delay-1">BSCS 1-B • AIOU CS Media Team</span>
             <h1 class="hero-enter hero-delay-2">Waleed Bin Khalid</h1>
             <p class="role-note hero-enter hero-delay-3">
-              Media Team Member • Computer Science Department (AIOU)
+              Computer Science Undergrad • Department Media • Voiceover &amp; Visuals
             </p>
             <p class="lead hero-enter hero-delay-4">
-              Computer Science undergraduate and media team member of the AIOU Computer
-              Science department, building C++ and Python programs, narrating documentary
-              voiceovers, and shooting mobile cinematography with custom Lightroom presets.
+              Portfolio built for engineering collaborators, academic reviewers, and media
+              clients—combining C++ and Python coursework with documentary narration,
+              mobile cinematography, and custom Lightroom DNG grading.
             </p>
+            <div class="proof-row hero-enter hero-delay-4" aria-label="Key highlights">
+              <span class="proof-pill">C++ &amp; Python</span>
+              <span class="proof-pill">AIOU Face-to-Face BSCS</span>
+              <span class="proof-pill">Native Urdu / Punjabi / Saraiki VO</span>
+              <span class="proof-pill">RAW &amp; DNG Workflows</span>
+            </div>
             <div class="actions hero-enter hero-delay-5">
               <a
                 class="btn btn-primary"
@@ -599,11 +608,20 @@
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                GitHub Profile
+                Code &amp; Repos
               </a>
-              <a class="btn btn-ghost" href="mailto:waleed5071a@gmail.com">Email Me</a>
+              <a
+                class="btn btn-ghost"
+                href="https://www.linkedin.com/in/waleed-bin-khalid-a40256444/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LinkedIn
+              </a>
+              <a class="btn btn-ghost" href="mailto:waleed5071a@gmail.com">Book / Contact</a>
             </div>
           </div>
+
           <div class="avatar-box hero-enter hero-delay-3" aria-label="Waleed Bin Khalid profile photo">
             <img
               class="avatar"
@@ -619,78 +637,118 @@
 
       <section id="projects">
         <div class="wrap">
-          <h2 class="section-title" data-reveal>Featured Projects</h2>
+          <div class="section-head">
+            <h2 class="section-title" data-reveal>Selected Work</h2>
+            <p class="section-sub" data-reveal>Technical builds, department media, and visual production</p>
+          </div>
           <div class="grid">
             <article class="card" data-reveal>
-              <h3>CS Department Media Team</h3>
+              <span class="card-kicker">Systems &amp; Collaboration</span>
+              <h3>WaleedPlex Seat Booking System</h3>
               <p>
-                Media team member for the Computer Science department at AIOU, supporting
-                event coverage, visual documentation, and student media output.
-              </p>
-              <div class="tags">
-                <span class="tag">AIOU CS</span>
-                <span class="tag">Media Team</span>
-                <span class="tag">Visuals</span>
-              </div>
-            </article>
-
-            <article class="card" data-reveal>
-              <h3>Cinema Ticket Reservation System</h3>
-              <p>
-                Console-based C++ seat booking and revenue management tool built with
-                classmates for BSCS 1-B coursework.
+                Console-based C++ cinema reservation and revenue management project developed
+                with BSCS 1-B teammates, focusing on structured state and CLI workflows.
               </p>
               <div class="tags">
                 <span class="tag">C++</span>
-                <span class="tag">CLI</span>
-                <span class="tag">Team Project</span>
+                <span class="tag">CLI Architecture</span>
+                <span class="tag">Team Build</span>
               </div>
             </article>
 
             <article class="card" data-reveal>
+              <span class="card-kicker">Institutional Media</span>
+              <h3>AIOU CS Department Media Team</h3>
+              <p>
+                Supporting departmental event coverage, visual documentation, and student
+                media output for face-to-face Computer Science activities in Islamabad.
+              </p>
+              <div class="tags">
+                <span class="tag">AIOU CS</span>
+                <span class="tag">Media Ops</span>
+                <span class="tag">Documentation</span>
+              </div>
+            </article>
+
+            <article class="card" data-reveal>
+              <span class="card-kicker">Color &amp; Optics</span>
               <h3>Mobile CineFilters &amp; Autumn Cine</h3>
               <p>
-                Custom DNG color-grading presets crafted for mobile RAW workflows and
-                documentary reels.
+                Custom DNG color-grading presets designed for mobile RAW captures,
+                telephoto documentary framing, and repeatable short-form looks.
               </p>
               <div class="tags">
                 <span class="tag">Lightroom</span>
-                <span class="tag">DNG</span>
-                <span class="tag">Color Grading</span>
+                <span class="tag">DNG Presets</span>
+                <span class="tag">Cinematography</span>
               </div>
             </article>
 
             <article class="card" data-reveal>
-              <h3>Documentary Narration &amp; Audio</h3>
+              <span class="card-kicker">Audio &amp; Localization</span>
+              <h3>Documentary Narration &amp; Voiceover</h3>
               <p>
-                Clean script narration, pacing, and bilingual voiceover work for short
-                visual stories and client briefs.
+                Scripted narration, pacing, and native-language recording for educational
+                explainers, regional documentaries, and speech-data briefs.
               </p>
               <div class="tags">
                 <span class="tag">Voiceover</span>
-                <span class="tag">Audio</span>
-                <span class="tag">Storytelling</span>
+                <span class="tag">Urdu / Hindi / English</span>
+                <span class="tag">Audio QC</span>
               </div>
             </article>
           </div>
         </div>
       </section>
 
+      <section id="credentials">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 class="section-title" data-reveal>Academic &amp; Training Proof</h2>
+            <p class="section-sub" data-reveal>Foundations supporting technical and program applications</p>
+          </div>
+          <div class="credentials-grid">
+            <div class="cred-card" data-reveal>
+              <div class="cred-label">Degree Track</div>
+              <div class="cred-value">BSCS (Section 1-B)</div>
+              <p class="cred-detail">Allama Iqbal Open University, Islamabad (face-to-face)</p>
+            </div>
+            <div class="cred-card" data-reveal>
+              <div class="cred-label">Networking &amp; AI</div>
+              <div class="cred-value">Cisco NetAcad Learn-A-Thon</div>
+              <p class="cred-detail">2026 award recipient; generative AI coursework</p>
+            </div>
+            <div class="cred-card" data-reveal>
+              <div class="cred-label">Sponsored Upskilling</div>
+              <div class="cred-value">HEC DLSEI 3.0</div>
+              <p class="cred-detail">Coursera access &amp; structured technical tracks</p>
+            </div>
+            <div class="cred-card" data-reveal>
+              <div class="cred-label">Pre-University</div>
+              <div class="cred-value">ICS (807/1200) • Matric (994)</div>
+              <p class="cred-detail">Math, Physics &amp; CS foundation (BISE Faisalabad)</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="skills">
         <div class="wrap">
-          <h2 class="section-title" data-reveal>Stack &amp; Focus</h2>
+          <div class="section-head">
+            <h2 class="section-title" data-reveal>Stack &amp; Capabilities</h2>
+            <p class="section-sub" data-reveal>Core tools across code, math, and production</p>
+          </div>
           <div class="tags" data-reveal>
             <span class="tag">C++</span>
             <span class="tag">Python</span>
-            <span class="tag">Artificial Intelligence</span>
-            <span class="tag">Machine Learning</span>
+            <span class="tag">AI &amp; ML Fundamentals</span>
             <span class="tag">Discrete Math &amp; Calculus</span>
             <span class="tag">HTML / CSS</span>
             <span class="tag">Git &amp; GitHub</span>
-            <span class="tag">English Speaking</span>
             <span class="tag">Department Media</span>
-            <span class="tag">Filmmaking</span>
             <span class="tag">Mobile Cinematography</span>
+            <span class="tag">Documentary Voiceover</span>
+            <span class="tag">English Speaking</span>
             <span class="tag">German (B1/B2 Track)</span>
           </div>
         </div>
@@ -698,8 +756,76 @@
 
       <section id="profiles">
         <div class="wrap">
-          <h2 class="section-title" data-reveal>Profiles &amp; Channels</h2>
+          <div class="section-head">
+            <h2 class="section-title" data-reveal>Profiles &amp; Channels</h2>
+            <p class="section-sub" data-reveal>Direct links grouped by review context</p>
+          </div>
+
+          <div class="group-label" data-reveal>Engineering, Writing &amp; Academic</div>
           <div class="links-grid">
+            <a
+              class="link-card"
+              href="https://github.com/waleedbinkhalid71"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-reveal
+            >
+              <span class="link-platform">GitHub</span>
+              <span class="link-title">Repositories &amp; Code</span>
+              <span class="link-meta">@waleedbinkhalid71</span>
+            </a>
+
+            <a
+              class="link-card"
+              href="https://www.linkedin.com/in/waleed-bin-khalid-a40256444/"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-reveal
+            >
+              <span class="link-platform">LinkedIn</span>
+              <span class="link-title">Professional Profile</span>
+              <span class="link-meta">Academic background &amp; collaborations</span>
+            </a>
+
+            <a
+              class="link-card"
+              href="https://medium.com/@waleedexplains"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-reveal
+            >
+              <span class="link-platform">Medium</span>
+              <span class="link-title">Articles &amp; Essays</span>
+              <span class="link-meta">@waleedexplains</span>
+            </a>
+
+            <a
+              class="link-card"
+              href="https://www.duolingo.com/profile/WaleedBinKhalid"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-reveal
+            >
+              <span class="link-platform">Duolingo</span>
+              <span class="link-title">Language Tracker</span>
+              <span class="link-meta">German B1/B2 consistency log</span>
+            </a>
+          </div>
+
+          <div class="group-label" data-reveal>Media, Voiceover &amp; Photography</div>
+          <div class="links-grid">
+            <a
+              class="link-card"
+              href="https://youtube.com/@waleedbinkhalid0"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-reveal
+            >
+              <span class="link-platform">YouTube</span>
+              <span class="link-title">Video Channel</span>
+              <span class="link-meta">@waleedbinkhalid0</span>
+            </a>
+
             <a
               class="link-card"
               href="https://www.instagram.com/waleedexplains"
@@ -722,18 +848,6 @@
               <span class="link-platform">Instagram</span>
               <span class="link-title">Photography &amp; Daily Life</span>
               <span class="link-meta">@waleed_bin_khalid71</span>
-            </a>
-
-            <a
-              class="link-card"
-              href="https://youtube.com/@waleedbinkhalid0"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-reveal
-            >
-              <span class="link-platform">YouTube</span>
-              <span class="link-title">Video Channel</span>
-              <span class="link-meta">@waleedbinkhalid0</span>
             </a>
 
             <a
@@ -771,42 +885,6 @@
               <span class="link-title">Posts &amp; Notes</span>
               <span class="link-meta">@WaleedExplains</span>
             </a>
-
-            <a
-              class="link-card"
-              href="https://medium.com/@waleedexplains"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-reveal
-            >
-              <span class="link-platform">Medium</span>
-              <span class="link-title">Articles &amp; Essays</span>
-              <span class="link-meta">@waleedexplains</span>
-            </a>
-
-            <a
-              class="link-card"
-              href="https://www.linkedin.com/in/waleed-bin-khalid-a40256444/"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-reveal
-            >
-              <span class="link-platform">LinkedIn</span>
-              <span class="link-title">Professional Profile</span>
-              <span class="link-meta">Academic background &amp; collaborations</span>
-            </a>
-
-            <a
-              class="link-card"
-              href="https://www.duolingo.com/profile/WaleedBinKhalid"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-reveal
-            >
-              <span class="link-platform">Duolingo</span>
-              <span class="link-title">Language Tracker</span>
-              <span class="link-meta">Daily language learning</span>
-            </a>
           </div>
         </div>
       </section>
@@ -814,7 +892,7 @@
 
     <footer id="contact">
       <div class="wrap footer-inner" data-reveal>
-        <span>© 2027 Waleed Bin Khalid</span>
+        <span>© 2027 Waleed Bin Khalid • Islamabad &amp; Shorkot</span>
         <div class="contact-links">
           <a href="mailto:waleed5071a@gmail.com">waleed5071a@gmail.com</a>
           <a href="https://github.com/waleedbinkhalid71" target="_blank" rel="noopener noreferrer">
@@ -830,8 +908,7 @@
           window.matchMedia &&
           window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-        // Stagger reveal elements inside each grid/container on scroll
-        document.querySelectorAll(".grid, .links-grid").forEach((container) => {
+        document.querySelectorAll(".grid, .credentials-grid, .links-grid").forEach((container) => {
           container.querySelectorAll("[data-reveal]").forEach((el, index) => {
             el.style.setProperty("--reveal-delay", `${Math.min(index * 65, 360)}ms`);
           });
@@ -856,43 +933,6 @@
           revealTargets.forEach((el) => observer.observe(el));
         } else {
           revealTargets.forEach((el) => el.classList.add("is-visible"));
-        }
-
-        // Dismissible mobile "Desktop site" hint
-        const STORAGE_KEY = "wbk_desktop_hint_dismissed";
-        const hintEl = document.getElementById("desktopHint");
-        const guideEl = document.getElementById("hintGuide");
-        const toggleBtn = document.getElementById("toggleGuideBtn");
-        const dismissBtn = document.getElementById("dismissHintBtn");
-
-        const isCoarsePointer =
-          window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
-        const isNarrowScreen = window.innerWidth <= 820;
-
-        let dismissed = false;
-        try {
-          dismissed = sessionStorage.getItem(STORAGE_KEY) === "1";
-        } catch (_) {}
-
-        if (hintEl && (isCoarsePointer || isNarrowScreen) && !dismissed) {
-          hintEl.classList.add("is-visible");
-        }
-
-        if (toggleBtn && guideEl) {
-          toggleBtn.addEventListener("click", () => {
-            const expanded = toggleBtn.getAttribute("aria-expanded") === "true";
-            toggleBtn.setAttribute("aria-expanded", String(!expanded));
-            guideEl.classList.toggle("is-open", !expanded);
-          });
-        }
-
-        if (dismissBtn && hintEl) {
-          dismissBtn.addEventListener("click", () => {
-            hintEl.classList.remove("is-visible");
-            try {
-              sessionStorage.setItem(STORAGE_KEY, "1");
-            } catch (_) {}
-          });
         }
       })();
     </script>
