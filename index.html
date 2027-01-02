@@ -110,9 +110,27 @@
         width: 176px;
         height: 176px;
         border-radius: 999px;
+        overflow: hidden;
+        position: relative;
+        display: grid;
+        place-items: center;
+        background: var(--surface);
         border: 2px solid rgba(56, 189, 248, 0.45);
         box-shadow: 0 0 0 10px rgba(56, 189, 248, 0.08);
         margin-top: 6px;
+      }
+
+      .intro-avatar-slot img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+        display: block;
+        transition: opacity 0.2s ease;
+      }
+
+      body.intro-flying .intro-avatar-slot img {
+        opacity: 0;
       }
 
       .intro-avatar-flyer {
@@ -185,6 +203,32 @@
           opacity: 1;
           transform: translateY(0);
         }
+      }
+
+      /* === Scroll-Hopping Mascot Pet === */
+      .scroll-pet {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 44px;
+        height: 44px;
+        z-index: 45;
+        pointer-events: none;
+        opacity: 0;
+        transform: translate3d(-120px, -120px, 0);
+        transition: opacity 0.25s ease;
+        filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45));
+        will-change: transform;
+      }
+
+      body.intro-done .scroll-pet.is-ready {
+        opacity: 1;
+      }
+
+      .scroll-pet svg {
+        width: 100%;
+        height: 100%;
+        display: block;
       }
 
       .wrap {
@@ -676,7 +720,8 @@
 
         .intro-curtain,
         .intro-skip,
-        .intro-avatar-flyer {
+        .intro-avatar-flyer,
+        .scroll-pet {
           display: none !important;
         }
 
@@ -718,6 +763,11 @@
           height: 144px;
         }
 
+        .scroll-pet {
+          width: 38px;
+          height: 38px;
+        }
+
         .lead {
           margin-left: auto;
           margin-right: auto;
@@ -740,9 +790,12 @@
         <div class="intro-mark">WBK</div>
         <div class="intro-sub">AI • CS • Content Creator • Filmmaker</div>
         <div class="intro-avatar-slot" id="intro-avatar-slot">
-  <img src="./profile1.jpg" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:999px;display:block;" />
-</div>
-
+          <img
+            src="./profile1.jpg"
+            alt=""
+            onerror="this.style.display='none'"
+          />
+        </div>
       </div>
     </div>
     <button class="intro-skip" id="intro-skip" type="button">Skip Intro</button>
@@ -1096,6 +1149,19 @@
       </div>
     </footer>
 
+    <div class="scroll-pet" id="scroll-pet" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="34" r="20" fill="#12161c" stroke="#38bdf8" stroke-width="3" />
+        <path d="M20 18 L27 25 L18 28 Z" fill="#38bdf8" />
+        <path d="M44 18 L37 25 L46 28 Z" fill="#38bdf8" />
+        <circle cx="26" cy="32" r="3.5" fill="#f3f5f8" />
+        <circle cx="38" cy="32" r="3.5" fill="#f3f5f8" />
+        <circle cx="26.8" cy="32" r="1.6" fill="#0b0d10" />
+        <circle cx="38.8" cy="32" r="1.6" fill="#0b0d10" />
+        <path d="M29 40 L32 45 L35 40 Z" fill="#38bdf8" />
+      </svg>
+    </div>
+
     <script>
       (function () {
         const prefersReduced =
@@ -1198,7 +1264,7 @@
             }
           }
 
-          holdTimer = setTimeout(flyAvatarToHero, 3000);
+          holdTimer = setTimeout(flyAvatarToHero, 2500);
         }
 
         if (skipBtn) skipBtn.addEventListener("click", finishIntroImmediate);
@@ -1235,6 +1301,124 @@
           revealTargets.forEach((el) => observer.observe(el));
         } else {
           revealTargets.forEach((el) => el.classList.add("is-visible"));
+        }
+
+        // Scroll-hopping mascot pet
+        const pet = document.getElementById("scroll-pet");
+        const anchors = Array.from(
+          document.querySelectorAll(
+            "#hero-avatar-box, #projects .card:first-child, #credentials .cred-card:first-child, #skills .tags, #profiles .link-card:first-child"
+          )
+        );
+        if (!prefersReduced && pet && anchors.length) {
+          let currentTarget = anchors[0];
+          let lastScrollY = window.scrollY;
+          let animId = null;
+          let currentX = 0;
+          let currentY = 0;
+          let initialized = false;
+
+          function getAnchorPoint(el, dir) {
+            const r = el.getBoundingClientRect();
+            const petSize = pet.getBoundingClientRect().width || 44;
+            const x = Math.min(
+              window.innerWidth - petSize - 14,
+              Math.max(14, r.right - petSize * 0.75)
+            );
+            const y = Math.min(
+              window.innerHeight - petSize - 14,
+              Math.max(76, (dir >= 0 ? r.top : r.bottom) - petSize * 0.5)
+            );
+            return { x, y };
+          }
+
+          function hopTo(el, dir) {
+            const dest = getAnchorPoint(el, dir);
+            if (!initialized) {
+              currentX = dest.x;
+              currentY = dest.y;
+              pet.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+              pet.classList.add("is-ready");
+              initialized = true;
+              return;
+            }
+
+            if (animId) cancelAnimationFrame(animId);
+            const startX = currentX;
+            const startY = currentY;
+            const dx = dest.x - startX;
+            const flip = dx < -6 ? -1 : 1;
+            const duration = 420;
+            const startTime = performance.now();
+
+            function frame(now) {
+              const t = Math.min(1, (now - startTime) / duration);
+              const ease = 1 - Math.pow(1 - t, 3);
+              const arc = Math.sin(t * Math.PI) * 34;
+              currentX = startX + (dest.x - startX) * ease;
+              currentY = startY + (dest.y - startY) * ease - arc;
+              const tilt = dir >= 0 ? 8 : -8;
+              pet.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) scaleX(${flip}) rotate(${tilt * (1 - t)}deg)`;
+              if (t < 1) {
+                animId = requestAnimationFrame(frame);
+              } else {
+                currentX = dest.x;
+                currentY = dest.y;
+                pet.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) scaleX(${flip})`;
+                animId = null;
+              }
+            }
+
+            animId = requestAnimationFrame(frame);
+          }
+
+          function pickBestAnchor(dir) {
+            const focusY = window.innerHeight * (dir >= 0 ? 0.35 : 0.65);
+            let best = anchors[0];
+            let bestDist = Infinity;
+            for (const el of anchors) {
+              const r = el.getBoundingClientRect();
+              if (r.bottom < 0 || r.top > window.innerHeight) continue;
+              const dist = Math.abs(r.top + r.height / 2 - focusY);
+              if (dist < bestDist) {
+                bestDist = dist;
+                best = el;
+              }
+            }
+            return best;
+          }
+
+          window.addEventListener(
+            "scroll",
+            () => {
+              if (!document.body.classList.contains("intro-done")) return;
+              const y = window.scrollY;
+              const dir = y >= lastScrollY ? 1 : -1;
+              lastScrollY = y;
+              const next = pickBestAnchor(dir);
+              if (next !== currentTarget) {
+                currentTarget = next;
+                hopTo(currentTarget, dir);
+              } else if (initialized && !animId) {
+                const pt = getAnchorPoint(currentTarget, dir);
+                currentX = pt.x;
+                currentY = pt.y;
+                pet.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+              }
+            },
+            { passive: true }
+          );
+
+          window.addEventListener("resize", () => {
+            if (initialized) hopTo(currentTarget, 1);
+          });
+
+          const readyCheck = setInterval(() => {
+            if (document.body.classList.contains("intro-done")) {
+              clearInterval(readyCheck);
+              hopTo(currentTarget, 1);
+            }
+          }, 150);
         }
       })();
     </script>
