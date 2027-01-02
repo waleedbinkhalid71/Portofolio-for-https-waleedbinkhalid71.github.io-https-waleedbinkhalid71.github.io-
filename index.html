@@ -48,7 +48,7 @@
         overflow-x: hidden;
       }
 
-      /* === Opening Curtain === */
+      /* === Opening Sequence & Shared-Avatar Flight === */
       .intro-curtain {
         position: fixed;
         inset: 0;
@@ -56,63 +56,94 @@
         display: grid;
         place-items: center;
         background:
-          radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.18), transparent 52%),
+          radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.18), transparent 54%),
           #07090c;
-        clip-path: inset(0 0 0 0);
-        transition:
-          clip-path 0.85s cubic-bezier(0.77, 0, 0.175, 1),
-          opacity 0.45s ease 0.45s,
-          visibility 0s linear 0.9s;
+        opacity: 1;
+        transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.55s;
       }
 
+      body.intro-flying .intro-curtain,
       body.intro-done .intro-curtain {
-        clip-path: inset(0 0 100% 0);
         opacity: 0;
         visibility: hidden;
         pointer-events: none;
       }
 
       .intro-stage {
-        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
         padding: 24px;
+        text-align: center;
       }
 
       .intro-mark {
         font-family: "Anton", Impact, sans-serif;
-        font-size: clamp(3.6rem, 14vw, 7.5rem);
+        font-size: clamp(3.4rem, 13vw, 6.8rem);
         letter-spacing: 0.14em;
         line-height: 1;
         color: var(--text);
-        position: relative;
-        display: inline-block;
-        animation: introPop 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation: introPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
       }
 
       .intro-mark::after {
         content: "";
         display: block;
         height: 3px;
-        margin: 12px auto 0;
-        width: 0;
+        margin: 10px auto 0;
+        width: 100%;
+        max-width: 240px;
         background: linear-gradient(90deg, transparent, var(--accent), transparent);
-        animation: introLine 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
       }
 
       .intro-sub {
-        margin-top: 14px;
-        font-size: 0.82rem;
-        letter-spacing: 0.24em;
+        font-size: clamp(0.76rem, 2.2vw, 0.96rem);
+        letter-spacing: 0.14em;
         text-transform: uppercase;
-        color: var(--muted);
-        animation: introSub 0.65s ease 0.28s both;
+        color: var(--accent);
+        font-weight: 600;
+        animation: introSub 0.6s ease 0.18s both;
+      }
+
+      .intro-avatar-slot {
+        width: 176px;
+        height: 176px;
+        border-radius: 999px;
+        border: 2px solid rgba(56, 189, 248, 0.45);
+        box-shadow: 0 0 0 10px rgba(56, 189, 248, 0.08);
+        margin-top: 6px;
+      }
+
+      .intro-avatar-flyer {
+        position: fixed;
+        z-index: 96;
+        border-radius: 999px;
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+        background: var(--surface);
+        border: 2px solid rgba(56, 189, 248, 0.7);
+        box-shadow: 0 18px 48px rgba(0, 0, 0, 0.6), 0 0 0 8px rgba(56, 189, 248, 0.12);
+        pointer-events: none;
+        transform-origin: top left;
+        will-change: transform, opacity;
+      }
+
+      .intro-avatar-flyer img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+        display: block;
       }
 
       .intro-skip {
         position: fixed;
         top: 18px;
         right: 18px;
-        z-index: 95;
-        background: rgba(18, 22, 28, 0.9);
+        z-index: 98;
+        background: rgba(18, 22, 28, 0.92);
         color: var(--text);
         border: 1px solid var(--line);
         border-radius: 999px;
@@ -120,7 +151,7 @@
         font: 600 0.8rem/1 "Inter", sans-serif;
         letter-spacing: 0.04em;
         cursor: pointer;
-        transition: border-color 0.2s ease, color 0.2s ease;
+        transition: border-color 0.2s ease, color 0.2s ease, opacity 0.25s ease;
       }
 
       .intro-skip:hover {
@@ -132,30 +163,28 @@
         opacity: 0;
         visibility: hidden;
         pointer-events: none;
-        transition: opacity 0.25s ease, visibility 0s linear 0.25s;
       }
 
       @keyframes introPop {
         from {
           opacity: 0;
-          transform: scale(0.88) translateY(14px);
-          letter-spacing: 0.28em;
+          transform: translateY(16px) scale(0.9);
         }
         to {
           opacity: 1;
-          transform: scale(1) translateY(0);
-          letter-spacing: 0.14em;
+          transform: translateY(0) scale(1);
         }
       }
 
-      @keyframes introLine {
-        from { width: 0; }
-        to { width: 100%; }
-      }
-
       @keyframes introSub {
-        from { opacity: 0; transform: translateY(8px); }
-        to { opacity: 1; transform: translateY(0); }
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
       }
 
       .wrap {
@@ -298,6 +327,12 @@
         object-fit: cover;
         object-position: center top;
         display: block;
+        opacity: 1;
+        transition: opacity 0.25s ease;
+      }
+
+      body.avatar-hidden .avatar {
+        opacity: 0;
       }
 
       .avatar-fallback {
@@ -597,11 +632,11 @@
       @keyframes heroEnter {
         from {
           opacity: 0;
-          transform: translateY(24px) scale(0.98);
+          transform: translateY(22px);
         }
         to {
           opacity: 1;
-          transform: translateY(0) scale(1);
+          transform: translateY(0);
         }
       }
 
@@ -610,7 +645,7 @@
       }
 
       body.intro-done .hero-enter {
-        animation: heroEnter 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        animation: heroEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       }
 
       body.intro-done .hero-delay-1 { animation-delay: 0.04s; }
@@ -640,7 +675,8 @@
         }
 
         .intro-curtain,
-        .intro-skip {
+        .intro-skip,
+        .intro-avatar-flyer {
           display: none !important;
         }
 
@@ -677,6 +713,11 @@
           margin: 0 auto;
         }
 
+        .intro-avatar-slot {
+          width: 144px;
+          height: 144px;
+        }
+
         .lead {
           margin-left: auto;
           margin-right: auto;
@@ -697,7 +738,8 @@
     <div class="intro-curtain" id="intro-curtain" aria-hidden="true">
       <div class="intro-stage">
         <div class="intro-mark">WBK</div>
-        <div class="intro-sub">CS • Media • Voiceover</div>
+        <div class="intro-sub">AI • CS • Content Creator • Filmmaker</div>
+        <div class="intro-avatar-slot" id="intro-avatar-slot"></div>
       </div>
     </div>
     <button class="intro-skip" id="intro-skip" type="button">Skip Intro</button>
@@ -729,10 +771,10 @@
 
         <div class="wrap hero-grid">
           <div>
-            <span class="eyebrow hero-enter hero-delay-1">BSCS 1-B • AIOU CS Media Team</span>
+            <span class="eyebrow hero-enter hero-delay-1">AI • CS • Content Creator • Filmmaker</span>
             <h1 class="hero-enter hero-delay-2">Waleed Bin Khalid</h1>
             <p class="role-note hero-enter hero-delay-3">
-              Computer Science Undergrad • Department Media • Voiceover &amp; Visuals
+              BSCS 1-B • AIOU CS Media Team • Documentary Voiceover &amp; Visuals
             </p>
             <p class="lead hero-enter hero-delay-4">
               Portfolio built for engineering collaborators, academic reviewers, and media
@@ -742,8 +784,8 @@
             <div class="proof-row hero-enter hero-delay-4" aria-label="Key highlights">
               <span class="proof-pill">C++ &amp; Python</span>
               <span class="proof-pill">AIOU Face-to-Face BSCS</span>
-              <span class="proof-pill">Native Urdu / Punjabi / Saraiki VO</span>
-              <span class="proof-pill">RAW &amp; DNG Workflows</span>
+              <span class="proof-pill">English • Urdu • Punjabi • Jhangochi</span>
+              <span class="proof-pill">Learning ASL &amp; German</span>
             </div>
             <div class="actions hero-enter hero-delay-5">
               <a
@@ -766,9 +808,10 @@
             </div>
           </div>
 
-          <div class="avatar-box hero-enter hero-delay-3" aria-label="Waleed Bin Khalid profile photo">
+          <div class="avatar-box hero-enter hero-delay-3" id="hero-avatar-box" aria-label="Waleed Bin Khalid profile photo">
             <img
               class="avatar"
+              id="hero-avatar"
               src="./profile1.jpg"
               alt="Waleed Bin Khalid"
               onload="this.nextElementSibling.style.display='none'"
@@ -837,7 +880,7 @@
               </p>
               <div class="tags">
                 <span class="tag">Voiceover</span>
-                <span class="tag">Urdu / Hindi / English</span>
+                <span class="tag">Urdu / Punjabi / English</span>
                 <span class="tag">Audio QC</span>
               </div>
             </article>
@@ -880,7 +923,7 @@
         <div class="wrap">
           <div class="section-head">
             <h2 class="section-title" data-reveal>Stack &amp; Capabilities</h2>
-            <p class="section-sub" data-reveal>Core tools across code, math, and production</p>
+            <p class="section-sub" data-reveal>Core tools, languages, and production</p>
           </div>
           <div class="tags" data-reveal>
             <span class="tag">C++</span>
@@ -892,8 +935,12 @@
             <span class="tag">Department Media</span>
             <span class="tag">Mobile Cinematography</span>
             <span class="tag">Documentary Voiceover</span>
-            <span class="tag">English Speaking</span>
-            <span class="tag">German (B1/B2 Track)</span>
+            <span class="tag">English</span>
+            <span class="tag">Urdu</span>
+            <span class="tag">Punjabi</span>
+            <span class="tag">Jhangochi</span>
+            <span class="tag">Learning ASL</span>
+            <span class="tag">Learning German</span>
           </div>
         </div>
       </section>
@@ -1053,42 +1100,112 @@
           window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
         const curtain = document.getElementById("intro-curtain");
+        const slot = document.getElementById("intro-avatar-slot");
+        const heroBox = document.getElementById("hero-avatar-box");
+        const heroAvatar = document.getElementById("hero-avatar");
         const skipBtn = document.getElementById("intro-skip");
         const replayBtn = document.getElementById("replay-intro");
-        let introTimer = null;
 
-        function finishIntro() {
-          clearTimeout(introTimer);
+        let holdTimer = null;
+        let doneTimer = null;
+        let flyer = null;
+
+        function removeFlyer() {
+          if (flyer && flyer.parentNode) {
+            flyer.parentNode.removeChild(flyer);
+          }
+          flyer = null;
+        }
+
+        function finishIntroImmediate() {
+          clearTimeout(holdTimer);
+          clearTimeout(doneTimer);
+          removeFlyer();
+          document.body.classList.remove("intro-flying", "avatar-hidden");
           document.body.classList.add("intro-done");
         }
 
-        function playIntro() {
-          clearTimeout(introTimer);
-          document.body.classList.remove("intro-done");
-          document.querySelectorAll(".hero-enter").forEach((el) => {
-            el.style.animation = "none";
-            void el.offsetWidth;
-            el.style.animation = "";
-          });
+        function flyAvatarToHero() {
+          if (!slot || !heroBox || !heroAvatar || !heroAvatar.complete || heroAvatar.naturalWidth === 0) {
+            finishIntroImmediate();
+            return;
+          }
+
+          window.scrollTo({ top: 0, behavior: "instant" });
+
+          const fromRect = slot.getBoundingClientRect();
+          const toRect = heroBox.getBoundingClientRect();
+
+          removeFlyer();
+          flyer = document.createElement("div");
+          flyer.className = "intro-avatar-flyer";
+          flyer.style.left = `${fromRect.left}px`;
+          flyer.style.top = `${fromRect.top}px`;
+          flyer.style.width = `${fromRect.width}px`;
+          flyer.style.height = `${fromRect.height}px`;
+          flyer.style.transform = "translate3d(0, 0, 0) scale(1)";
+
+          const img = document.createElement("img");
+          img.src = heroAvatar.currentSrc || heroAvatar.src;
+          img.alt = "";
+          flyer.appendChild(img);
+          document.body.appendChild(flyer);
+
+          document.body.classList.add("avatar-hidden", "intro-flying");
+
+          const scaleX = toRect.width / fromRect.width;
+          const scaleY = toRect.height / fromRect.height;
+          const dx = toRect.left - fromRect.left;
+          const dy = toRect.top - fromRect.top;
+
+          void flyer.offsetWidth;
+          flyer.style.transition = "transform 0.82s cubic-bezier(0.22, 1, 0.36, 1)";
+          flyer.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${scaleX}, ${scaleY})`;
+
+          clearTimeout(doneTimer);
+          doneTimer = setTimeout(() => {
+            document.body.classList.remove("avatar-hidden");
+            document.body.classList.add("intro-done");
+            setTimeout(() => {
+              removeFlyer();
+              document.body.classList.remove("intro-flying");
+            }, 180);
+          }, 840);
+        }
+
+        function startOpening() {
+          clearTimeout(holdTimer);
+          clearTimeout(doneTimer);
+          removeFlyer();
+          document.body.classList.remove("intro-done", "intro-flying", "avatar-hidden");
+
+          if (prefersReduced) {
+            finishIntroImmediate();
+            return;
+          }
+
           if (curtain) {
             const stage = curtain.querySelector(".intro-stage");
             if (stage) {
-              stage.style.animation = "none";
-              void stage.offsetWidth;
-              stage.style.animation = "";
+              stage.querySelectorAll(".intro-mark, .intro-sub").forEach((el) => {
+                el.style.animation = "none";
+                void el.offsetWidth;
+                el.style.animation = "";
+              });
             }
           }
-          introTimer = setTimeout(finishIntro, 1250);
+
+          holdTimer = setTimeout(flyAvatarToHero, 1050);
         }
 
-        if (prefersReduced) {
-          finishIntro();
+        if (skipBtn) skipBtn.addEventListener("click", finishIntroImmediate);
+        if (replayBtn) replayBtn.addEventListener("click", startOpening);
+
+        if (document.readyState === "complete") {
+          startOpening();
         } else {
-          introTimer = setTimeout(finishIntro, 1250);
+          window.addEventListener("load", startOpening, { once: true });
         }
-
-        if (skipBtn) skipBtn.addEventListener("click", finishIntro);
-        if (replayBtn) replayBtn.addEventListener("click", playIntro);
 
         document.querySelectorAll(".grid, .credentials-grid, .links-grid").forEach((container) => {
           container.querySelectorAll("[data-reveal]").forEach((el, index) => {
